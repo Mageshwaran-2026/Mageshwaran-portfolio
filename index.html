@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mageshwaran.K | NC Programmer & Supply Chain CAM Portfolio</title>
+<style>
+  :root {
+    --bg: #0b111a;
+    --surface: #121b28;
+    --surface-2: #182436;
+    --text: #eef3f9;
+    --muted: #9eb0c7;
+    --accent: #f59e0b;
+    --accent-2: #38bdf8;
+    --border: rgba(255,255,255,0.12);
+    --ok: #10b981;
+  }
+  body.light {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #e9eff7;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #b45309;
+    --accent-2: #0284c7;
+    --border: rgba(15,23,42,0.12);
+    --ok: #059669;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; padding: 24px; border: 1px solid var(--border); border-radius: 16px;
+    background: var(--surface); margin-bottom: 24px;
+  }
+  h1 { font-size: 2rem; letter-spacing: -0.02em; }
+  .role { color: var(--accent); font-weight: 600; margin-top: 4px; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  button, .chip {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
+  }
+  button.primary, .chip.active { background: var(--accent); color: #0b111a; border-color: transparent; font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+  .kpi-val { font-size: 1.6rem; font-weight: 700; color: var(--accent-2); }
+  .kpi-lbl { color: var(--muted); font-size: 0.85rem; }
+  h2 { font-size: 1.2rem; margin-bottom: 12px; }
+  .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .stage { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; }
+  .stage.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .tag { display: inline-block; font-size: 0.75rem; color: var(--ok); margin-top: 6px; }
+  ul { padding-left: 18px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Mageshwaran.K</h1>
+      <div class="role">NC Programmer &bull; Supply Chain Management &bull; Multi-Axis CAM &bull; DNC Release</div>
+      <div class="meta">Singapore (Remote / WFH) &bull; Primary: k.mageshwaran22@gmail.com &bull; Work: Karunamoorthi.Mageshwaran@halliburton.com</div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="copyEmail('k.mageshwaran22@gmail.com')">Copy Primary Email</button>
+      <button onclick="copyEmail('Karunamoorthi.Mageshwaran@halliburton.com')">Copy Work Email</button>
+      <button onclick="document.body.classList.toggle('light')">Toggle Theme</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card"><div class="kpi-val">~50 Ops/Mo</div><div class="kpi-lbl">Monthly Throughput KPI</div></div>
+    <div class="card"><div class="kpi-val">2&quot; &ndash; 125&quot;</div><div class="kpi-lbl">Part Envelope (120&quot; Highlights)</div></div>
+    <div class="card"><div class="kpi-val">9+ Years</div><div class="kpi-lbl">CAM &amp; Manufacturing Ops</div></div>
+    <div class="card"><div class="kpi-val">CWI &amp; Qlik</div><div class="kpi-lbl">Cloud Archival &amp; Governance</div></div>
+  </section>
+
+  <section class="card">
+    <h2>End-to-End NC Delivery Workflow (Click a Stage)</h2>
+    <div class="pipeline" id="pipeline"></div>
+    <p id="stage-detail" class="meta" style="margin-top:12px;"></p>
+  </section>
+
+  <section class="card">
+    <h2>Machines, Alloys &amp; Thread Capabilities</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="matrix"></div>
+  </section>
+
+  <section class="card">
+    <h2>Current Role &mdash; Halliburton Completion (Supply Chain, Contingent Worker)</h2>
+    <div class="meta" style="margin-bottom:8px;">Feb 16, 2026 &ndash; Present &bull; Singapore (Remote / WFH)</div>
+    <ul>
+      <li>Delivering multi-operation NC programs for downhole completion components across a 2&quot;&ndash;125&quot; machine-dependent envelope.</li>
+      <li>Executing SolidWorks-to-NX startup automation, UG NX CAM &amp; thread routines (ACME, Stub ACME, HST, Buttress/Ratchet, API Round/IF, UN/UNC/UNEF, NPT), and VERICUT simulation.</li>
+      <li>Managing setup sheets, DNC release, SharePoint reference retrieval, CWI (Advanced Lookup) cloud archival, and Qlik Analytics workflow governance.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Prior Experience, Education &amp; Compliance</h2>
+    <ul>
+      <li><strong>Prior Roles:</strong> The Southern Pressure Castings, Sibar Auto Parts Ltd, Glorious Industries, Helix Tooling Service.</li>
+      <li><strong>Education:</strong> B.E. Mechanical Engineering (2016).</li>
+      <li><strong>Compliance (2026):</strong> COBC, Information Security Awareness, OT Security Awareness.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const stages = [
+  ["1. Work Allocation", "Leader allocates drawings, BOM, routing, and material specs via SAP/worklist."],
+  ["2. Startup Automation", "Automated SolidWorks-to-NX model intake, blanking validation, and parametric setup."],
+  ["3. UG NX CAM & Threads", "Multi-axis turning/milling, feed/speed updates, and ACME/HST/Buttress/API threading."],
+  ["4. VERICUT Simulation", "Collision checks, steady-rest/tailstock clearance, and cycle-time validation."],
+  ["5. Setup & DNC Release", "Standardized setup sheets and controlled DNC release for shop-floor execution."],
+  ["6. CWI Cloud Archival", "Revision-controlled upload, rework updates, and Qlik Analytics governance."]
+];
+const items = [
+  { name: "Mazak Integrex / Variaxis", cat: "Machines", note: "Multi-axis mill-turn & 5-axis" },
+  { name: "Slant Turn Nexus / E-400 / M5-N", cat: "Machines", note: "Production turning & GC/IC series" },
+  { name: "Cybertec 4500 & Mori NT-4300", cat: "Machines", note: "Long-bed & mill-turn platforms" },
+  { name: "Inconel 718 & Incoloy 925", cat: "Materials", note: "HRSA / superalloy machining" },
+  { name: "13Cr / S13Cr & 25Cr Duplex", cat: "Materials", note: "Corrosion-resistant completion alloys" },
+  { name: "4130 / 4140 Alloy Steels", cat: "Materials", note: "Subs, mandrels & housings" },
+  { name: "ACME, Stub ACME & HST", cat: "Threads", note: "Specialty & premium profiles" },
+  { name: "Buttress, API Round/IF & NPT", cat: "Threads", note: "Downhole & pressure connections" }
+];
+const pipeEl = document.getElementById("pipeline");
+const detailEl = document.getElementById("stage-detail");
+stages.forEach(([title, desc], i) => {
+  const div = document.createElement("div");
+  div.className = "stage" + (i === 0 ? " selected" : "");
+  div.innerHTML = `<strong>${title}</strong>`;
+  div.onclick = () => {
+    document.querySelectorAll(".stage").forEach(s => s.classList.remove("selected"));
+    div.classList.add("selected");
+    detailEl.textContent = desc;
+  };
+  pipeEl.appendChild(div);
+});
+detailEl.textContent = stages[0][1];
+
+const cats = ["All", "Machines", "Materials", "Threads"];
+const filtersEl = document.getElementById("filters");
+const matrixEl = document.getElementById("matrix");
+function renderMatrix(cat) {
+  matrixEl.innerHTML = "";
+  items.filter(x => cat === "All" || x.cat === cat).forEach(x => {
+    const d = document.createElement("div");
+    d.className = "item";
+    d.innerHTML = `<strong>${x.name}</strong><div class="meta">${x.note}</div><span class="tag">${x.cat}</span>`;
+    matrixEl.appendChild(d);
+  });
+}
+cats.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "chip" + (i === 0 ? " active" : "");
+  b.textContent = c;
+  b.onclick = () => {
+    document.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+    b.classList.add("active");
+    renderMatrix(c);
+  };
+  filtersEl.appendChild(b);
+});
+renderMatrix("All");
+
+function copyEmail(addr) {
+  navigator.clipboard?.writeText(addr);
+  alert("Copied: " + addr);
+}
+</script>
+</body>
+</html>
